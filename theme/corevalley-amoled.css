@@ -1,0 +1,30 @@
+/* Core Valley AMOLED: overrides Zammad's dark-mode variables with design-system colours
+   (web/corevalley.ai/design_system). Only applies when a user picks Dark under Profile > Appearance. */
+[data-theme=dark] {
+  --background-primary: #000000;
+  --background-primary-alt: #05080D;
+  --background-secondary: #090B0E;
+  --background-secondary-hover: #0B0F17;
+  --background-tertiary: #05080D;
+  --background-quaternary: #000000;
+  --background-quaternary-alt: #181E29;
+  --background-popover: #111417;
+  --background-highlight: #0B2E1A;
+  --background-article-meta: #111417;
+  --background-article-customer: #11161F;
+  --background-article-customer-meta: #0B0F17;
+  --background-modifier-hover: hsla(0, 0%, 100%, 0.06);
+  --border: #181E29;
+  --border-alt: #11161F;
+  --border-article-customer: #232B38;
+  --border-article-customer-selected: #2BDA75;
+  --tag-background: #181E29;
+  /* Filled accents carry white text: hydro-700 keeps 5:1 contrast; bright hydro only for links/borders on black. */
+  --highlight: #15803D;
+  --button-primary-background: #15803D;
+  --border-highlight: #2BDA75;
+  --shadow-highlight: #14532D;
+  --text-link: #4ADE80;
+  --backdrop-clue-start: hsla(145, 70%, 51%, 0.1);
+  --backdrop-clue-end: hsla(145, 70%, 51%, 0.9);
+}

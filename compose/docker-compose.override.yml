@@ -1,0 +1,6 @@
+services:
+  zammad-nginx:
+    volumes:
+      - ../theme/corevalley-amoled.css:/opt/zammad/public/assets/corevalley-amoled.css:ro
+      - ../theme/corevalley-icon.svg:/opt/zammad/public/assets/corevalley-icon.svg:ro
+      - ../theme/corevalley-theme.conf:/etc/nginx/conf.d/corevalley-theme.conf:ro
