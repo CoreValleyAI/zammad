@@ -1,0 +1,27 @@
+#cloud-config
+# First-boot setup of the Zammad VM. __SSH_KEY__ and __DOCKER_KEY__ are filled in by the build.
+hostname: cv-zammad
+timezone: Asia/Kathmandu
+ssh_pwauth: false
+ssh_authorized_keys:
+  - __SSH_KEY__
+swap: {filename: /swap.img, size: 2147483648}
+write_files:
+  - path: /etc/sysctl.d/60-zammad.conf
+    content: |
+      # Elasticsearch needs more memory maps than the default; swap only under pressure.
+      vm.max_map_count=262144
+      vm.swappiness=10
+apt:
+  sources:
+    docker.list:
+      source: deb [arch=amd64 signed-by=$KEY_FILE] https://download.docker.com/linux/ubuntu noble stable
+      keyid: 9DC858229FC7DD38854AE2D88D81803C0EBFCD88
+      key: |
+__DOCKER_KEY__
+package_update: true
+packages: [docker-ce, docker-ce-cli, containerd.io, docker-buildx-plugin, docker-compose-plugin, open-vm-tools]
+runcmd:
+  - [sysctl, --system]
+  - [usermod, -aG, docker, ubuntu]
+  - [systemctl, enable, --now, docker]

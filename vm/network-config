@@ -1,0 +1,8 @@
+version: 2
+ethernets:
+  lan:
+    match: {name: "e*"}
+    dhcp4: false
+    addresses: [192.168.252.10/24]
+    routes: [{to: default, via: 192.168.252.2}]
+    nameservers: {addresses: [192.168.252.2, 8.8.8.8]}

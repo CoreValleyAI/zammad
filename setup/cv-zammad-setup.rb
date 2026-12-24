@@ -2,6 +2,8 @@
 Setting.set('organization', 'Core Valley')
 Setting.set('product_name', 'Core Valley Helpdesk')
 Setting.set('timezone_default', 'Asia/Kathmandu')
+Setting.set('user_create_account', false)
+Setting.set('two_factor_authentication_method_authenticator_app', true) # required for the Agent role by default
 Setting.set('postmaster_sender_based_on_reply_to', 'as_sender_of_email') # FormSubmit mail: visitor is in Reply-To
 
 sig = Signature.find(1)

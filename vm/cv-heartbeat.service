@@ -1,0 +1,6 @@
+[Unit]
+Description=Zammad heartbeat to the outside monitor
+After=docker.service network-online.target
+[Service]
+Type=oneshot
+ExecStart=/opt/zammad/vm/heartbeat.sh
