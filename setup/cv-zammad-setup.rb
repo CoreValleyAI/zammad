@@ -7,7 +7,6 @@ Setting.set('two_factor_authentication_method_authenticator_app', true) # requir
 Setting.set('postmaster_sender_based_on_reply_to', 'as_sender_of_email') # FormSubmit mail: visitor is in Reply-To
 
 sig = Signature.find(1)
-sig.update!(name: 'Core Valley', body: "\#{user.firstname} \#{user.lastname}<br>Core Valley<br>Dhobighat, Kathmandu, Nepal · <a href=\"https://www.corevalley.ai\">www.corevalley.ai</a>")
 
 requests = Group.find(1)
 requests.update!(name: 'Requests', note: 'Catch-all for requests@corevalley.ai and the website forms.')
@@ -34,11 +33,6 @@ Sla.find_or_initialize_by(name: 'Critical (3 high): 30 min, 24x7').update!(calen
   condition: { 'ticket.priority_id' => { 'operator' => 'is', 'value' => [high.id.to_s] } }, created_by_id: 1, updated_by_id: 1)
 Sla.find_or_initialize_by(name: 'Standard: 1 working day').update!(calendar_id: biz.id, first_response_time: 480,
   condition: {}, created_by_id: 1, updated_by_id: 1)
-
-auto = Trigger.find_by!(name: 'auto reply (on new tickets)')
-perform = auto.perform
-perform['notification.email']['body'] = "<div>Thank you for contacting Core Valley. We have your request <b>(\#{config.ticket_hook}\#{ticket.number})</b> and will reply within one working day (Sunday to Friday, Nepal time).</div><br/><div>To add anything, reply to this email and keep the reference in the subject.</div><br/><div>Core Valley</div>"
-auto.update!(perform: perform)
 
 # Website form subjects: "<route title> — <org> (<ref>)" (components/forms/ascent.tsx) and "Application: <role>" (jobs form)
 { 'workloads' => 'Run AI workloads —', 'partner' => 'Partner with us —', 'press' => 'Press —',

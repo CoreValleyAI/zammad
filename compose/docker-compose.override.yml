@@ -1,6 +1,23 @@
+x-logs: &logs
+  logging: { driver: json-file, options: { max-size: 20m, max-file: '5' } }
+
 services:
   zammad-nginx:
+    <<: *logs
     volumes:
       - ../theme/corevalley-amoled.css:/opt/zammad/public/assets/corevalley-amoled.css:ro
+      - ../theme/corevalley-theme.js:/opt/zammad/public/assets/corevalley-theme.js:ro
       - ../theme/corevalley-icon.svg:/opt/zammad/public/assets/corevalley-icon.svg:ro
       - ../theme/corevalley-theme.conf:/etc/nginx/conf.d/corevalley-theme.conf:ro
+      - ../theme/icons/favicon.ico:/opt/zammad/public/favicon.ico:ro
+      - ../theme/icons/apple-touch-icon.png:/opt/zammad/public/apple-touch-icon.png:ro
+      - ../theme/icons/app-icon-192.png:/opt/zammad/public/assets/frontend/app-icon-192.png:ro
+      - ../theme/icons/app-icon-512.png:/opt/zammad/public/assets/frontend/app-icon-512.png:ro
+  zammad-backup: *logs
+  zammad-elasticsearch: *logs
+  zammad-memcached: *logs
+  zammad-postgresql: *logs
+  zammad-railsserver: *logs
+  zammad-redis: *logs
+  zammad-scheduler: *logs
+  zammad-websocket: *logs

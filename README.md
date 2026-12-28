@@ -1,16 +1,16 @@
 # Core Valley Zammad
 
-The Core Valley helpdesk: the official Zammad Docker setup plus our theme and
-baseline configuration. Currently a trial on a laptop at http://localhost:8081;
-production needs a Linux host.
+The Core Valley helpdesk: the official Zammad Docker setup plus our theme, email
+design and baseline configuration. Runs on a Linux server with Docker.
 
 | Path | What it is |
 |---|---|
 | `zammad-docker-compose/` | Official [zammad-docker-compose](https://github.com/zammad/zammad-docker-compose), as a submodule pinned to v17.7.1. Not edited. |
-| `compose/docker-compose.override.yml` | Mounts the theme into Zammad's nginx. |
+| `compose/docker-compose.override.yml` | Mounts the theme and icons into Zammad's nginx, and caps the container logs. |
 | `compose/.env.example` | Settings for `zammad-docker-compose/.env` (Zammad 7.3.1, local port, time zone, and the override above). |
-| `theme/` | Core Valley stylesheet, icon and the nginx snippet that loads them. |
-| `setup/cv-zammad-setup.rb` | Baseline settings: organisation, signature, groups, routing for requests@ and the website forms. Safe to re-run. |
+| `theme/` | Core Valley black theme, the script that makes dark the default, tab and phone icons, and the nginx snippet that loads them. After an edit: bump `?v=` in the snippet, then `docker compose exec zammad-nginx nginx -s reload`. |
+| `setup/cv-zammad-setup.rb` | Baseline settings: organisation, groups, routing for requests@ and the website forms. Safe to re-run. |
+| `setup/cv-zammad-email.rb` | Email design: logo, signature, auto-reply, font. Run after the baseline. Safe to re-run. |
 | `setup/cv-zammad-test.rb` | Sends three test emails through the mail parser and checks where they land. |
 
 ## Run it
@@ -33,7 +33,7 @@ docker compose cp ../setup/cv-zammad-setup.rb zammad-railsserver:/tmp/
 docker compose exec zammad-railsserver rails r /tmp/cv-zammad-setup.rb
 ```
 
-`cv-zammad-test.rb` runs the same way.
+`cv-zammad-email.rb` and `cv-zammad-test.rb` run the same way.
 
 ## Update Zammad
 
